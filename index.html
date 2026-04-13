@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Домик у реки Ипуть — Католино</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --forest: #2c4a2e;
+      --moss: #4a6741;
+      --bark: #7a5c3a;
+      --river: #5b8fa8;
+      --sand: #c9b99a;
+      --light-sand: #ede5d5;
+      --text: #2a2218;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 60px 20px 40px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at 20% 80%, rgba(91,143,168,0.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(74,103,65,0.15) 0%, transparent 55%),
+        var(--cream);
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a6741' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--moss);
+      border: 1px solid var(--moss);
+      padding: 6px 18px;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--forest);
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.4s;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--river);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--bark);
+      letter-spacing: 0.5px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.6s;
+    }
+
+    .scroll-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 1s;
+      cursor: pointer;
+      color: var(--moss);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .scroll-hint span {
+      display: block;
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--moss), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 6%;
+      margin: 20px 0;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--sand); }
+    .divider-leaf { color: var(--moss); font-size: 18px; }
+    .gallery-section {
+      padding: 40px 4% 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--moss);
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 4px;
+      position: relative;
+      background: var(--light-sand);
+    }
+
+    .gallery-item:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16/9;
+    }
+
+    .gallery-item:not(:first-child) {
+      aspect-ratio: 4/3;
+    }
+
+    .gallery-item img,
+    .gallery-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-item:hover img,
+    .gallery-item:hover video {
+      transform: scale(1.04);
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(44,74,46,0.35) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .overlay { opacity: 1; }
+    .video-item {
+      grid-column: 1 / -1;
+      aspect-ratio: 16/9;
+    }
+
+    .video-item video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .info-section {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 6% 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .info-left h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 300;
+      color: var(--forest);
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .info-left h2 em { font-style: italic; color: var(--river); }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .features li::before {
+      content: '✦';
+      color: var(--moss);
+      font-size: 10px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .contact-card {
+      background: var(--forest);
+      color: var(--cream);
+      border-radius: 8px;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--sand);
+      letter-spacing: 0.3px;
+    }
+
+    .contact-line svg { flex-shrink: 0; opacity: 0.8; }
+
+    .phone-link {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 400;
+      color: var(--cream);
+      text-decoration: none;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(245,240,232,0.25);
+      padding-bottom: 16px;
+      margin-bottom: 4px;
+      transition: color 0.3s;
+    }
+
+    .phone-link:hover { color: var(--sand); }
+
+    .insta-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--cream);
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      padding: 12px 18px;
+      border: 1px solid rgba(245,240,232,0.25);
+      border-radius: 4px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .insta-link:hover {
+      background: rgba(245,240,232,0.08);
+      border-color: rgba(245,240,232,0.5);
+    }
+
+    .insta-icon {
+      width: 22px;
+      height: 22px;
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .insta-icon svg { width: 14px; height: 14px; fill: white; }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sand);
+      border-top: 1px solid var(--light-sand);
+      margin-top: 40px;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scrollLine {
+      0%, 100% { transform: scaleY(1); opacity: 1; }
+      50%       { transform: scaleY(0.4); opacity: 0.3; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 14px;
+    }
+
+    .price-main {
+      grid-column: 1 / 3;
+      background: var(--forest) !important;
+      color: var(--cream) !important;
+    }
+
+    .price-main .price-name,
+    .price-main .price-amount { color: var(--cream) !important; }
+    .price-main .price-desc  { color: var(--sand) !important; }
+    .price-main .price-unit  { color: var(--sand) !important; border-color: rgba(245,240,232,0.2) !important; }
+    .price-main .price-icon  { background: rgba(255,255,255,0.08) !important; }
+    .price-main .price-amount span { color: var(--sand) !important; }
+
+    .price-card {
+      background: #fff;
+      border: 1px solid var(--light-sand);
+      border-radius: 8px;
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--moss), var(--river));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(44,74,46,0.12); }
+    .price-card:hover::after { transform: scaleX(1); }
+
+    .price-icon {
+      font-size: 22px;
+      width: 44px;
+      height: 44px;
+      background: var(--light-sand);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .price-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .price-desc {
+      font-size: 0.8rem;
+      color: var(--bark);
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .price-amount {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--forest);
+      line-height: 1;
+      margin-top: 8px;
+    }
+
+    .price-amount span {
+      font-size: 1.3rem;
+      font-weight: 300;
+      color: var(--moss);
+    }
+
+    .price-unit {
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--bark);
+      padding-top: 10px;
+      border-top: 1px solid var(--light-sand);
+    }
+    @media (max-width: 860px) {
+      .price-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .price-main {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-item:first-child,
+      .video-item {
+        grid-column: 1;
+      }
+
+      .info-section {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .price-grid {
+        grid-template-columns: 1fr;
+      }
+      .price-main {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Аренда · Отдых · Природа</div>
+      <h1>Домик у реки<br><em>Ипуть</em></h1>
+      <p class="hero-sub">
+        Деревня Католино &nbsp;·&nbsp; Чистый воздух, прекрасная природа<br>
+        Все удобства и комфорт вдали от городской суеты
+      </p>
+      <div class="scroll-hint" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})">
+        Смотреть
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-leaf">🌿</div>
+    <div class="divider-line"></div>
+  </div>
+  <section class="gallery-section" id="gallery">
+    <p class="section-label reveal">Фотографии</p>
+
+    <div class="gallery-grid">
+      <div class="gallery-item reveal">
+        <img src="1p.jpg" alt="Домик у реки Ипуть" loading="lazy" />
+        <div class="overlay"></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="2p.jpg" alt="Вид на природу" loading="lazy" />
+        <div class="overlay"></div>
+      </div>
+      <div class="gallery-item reveal">
+        <img src="3p.jpg" alt="Интерьер домика" loading="lazy" />
+        <div class="overlay"></div>
+      </div>
+    </div>
+  </section>
+  <section style="padding: 0 4% 60px;">
+    <div style="max-width:1100px;margin:0 auto;">
+      <p class="section-label reveal" style="margin-bottom:16px;">Видео</p>
+      <div class="gallery-item video-item reveal">
+        <video controls playsinline preload="metadata" poster="">
+          <source src="1v.MOV" type="video/quicktime" />
+          <source src="1v.MOV" type="video/mp4" />
+          Ваш браузер не поддерживает видео.
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-leaf">🌿</div>
+    <div class="divider-line"></div>
+  </div>
+  <section class="info-section">
+    <div class="info-left reveal">
+      <h2>Аренда дома<br>для <em>отдыха</em></h2>
+      <ul class="features">
+        <li>Домик на берегу реки Ипуть</li>
+        <li>Все удобства и комфорт</li>
+        <li>Чистый воздух и прекрасная природа</li>
+        <li>Идеальное место для семейного отдыха</li>
+        <li>Деревня Католино, Мглинский район</li>
+      </ul>
+    </div>
+
+    <div class="contact-card reveal">
+      <h3>Свяжитесь с нами</h3>
+      <div class="contact-line">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        По всем вопросам звонить
+      </div>
+      <a href="tel:+79610000886" class="phone-link">+7 961 000-08-86</a>
+
+      <a href="https://www.instagram.com/otdyh_katolino_mglin?igsh=aGU3dmxhaXlidzJq&utm_source=qr"
+         target="_blank" rel="noopener" class="insta-link">
+        <div class="insta-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        @otdyh_katolino_mglin
+      </a>
+    </div>
+  </section>
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-leaf">🌿</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <section style="padding: 40px 4% 60px;">
+    <p class="section-label reveal" style="margin-bottom: 36px;">Стоимость аренды</p>
+    <div class="price-grid reveal" style="max-width:1100px; margin: 0 auto;">
+
+      <div class="price-card price-main">
+        <div class="price-icon">🏡</div>
+        <div class="price-name">Домик</div>
+        <div class="price-desc">Полный дом со всеми удобствами на берегу реки Ипуть</div>
+        <div class="price-amount">7 000 <span>₽</span></div>
+        <div class="price-unit">сутки · 24 часа</div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🔥</div>
+        <div class="price-name">Баня</div>
+        <div class="price-desc">Настоящая русская баня</div>
+        <div class="price-amount">5 000 <span>₽</span></div>
+        <div class="price-unit">сутки · 24 часа</div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🛁</div>
+        <div class="price-name">Ванна на открытом воздухе</div>
+        <div class="price-desc">Купание под открытым небом у реки</div>
+        <div class="price-amount">5 000 <span>₽</span></div>
+        <div class="price-unit">сутки · 24 часа</div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🪟</div>
+        <div class="price-name">Беседка застеклённая</div>
+        <div class="price-desc">Уютная закрытая беседка в любую погоду</div>
+        <div class="price-amount">5 000 <span>₽</span></div>
+        <div class="price-unit">сутки · 24 часа</div>
+      </div>
+
+      <div class="price-card">
+        <div class="price-icon">🌿</div>
+        <div class="price-name">Беседка на открытом воздухе</div>
+        <div class="price-desc">Отдых на природе под открытым небом</div>
+        <div class="price-amount">3 000 <span>₽</span></div>
+        <div class="price-unit">сутки · 24 часа</div>
+      </div>
+
+    </div>
+    <p class="reveal" style="text-align:center; margin-top:32px; color:var(--bark); font-size:0.85rem; letter-spacing:0.5px;">
+      Бронирование и вопросы: <a href="tel:+79610000886" style="color:var(--forest); font-weight:500; text-decoration:none;">+7 961 000-08-86</a>
+    </p>
+  </section>
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-leaf">🌿</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <section style="padding: 40px 4% 60px;">
+    <p class="section-label reveal" style="margin-bottom: 28px;">Как нас найти</p>
+    <div class="reveal" style="max-width:1100px; margin: 0 auto;">
+      <div style="
+        background: var(--forest);
+        border-radius: 8px 8px 0 0;
+        padding: 18px 28px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      ">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c9b99a" stroke-width="1.5">
+          <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif; font-size:1.15rem; color:#f5f0e8; font-weight:300; letter-spacing:0.3px;">
+            Деревня Католино, Мглинский район, Брянская область
+          </div>
+          <div style="font-size:0.78rem; color:#c9b99a; letter-spacing:1px; margin-top:3px; text-transform:uppercase;">
+            На берегу реки Ипуть · 30 км от Мглина
+          </div>
+        </div>
+      </div>
+      <div style="border-radius: 0 0 8px 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(44,74,46,0.15);">
+        <iframe
+          src="https://yandex.ru/map-widget/v1/?text=Брянская+область%2C+Мглинский+район%2C+деревня+Католино%2C+улица+Ипутьская%2C+7В&z=16&l=sat%2Cskl"
+          width="100%"
+          height="420"
+          frameborder="0"
+          allowfullscreen="true"
+          style="display:block;"
+          loading="lazy"
+          title="Расположение домика у реки Ипуть, деревня Католино, ул. Ипутьская 7В"
+        ></iframe>
+      </div>
+      <div style="
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+      ">
+        <a
+          href="https://yandex.ru/maps/?text=Брянская+область%2C+Мглинский+район%2C+деревня+Католино%2C+улица+Ипутьская%2C+7В"
+          target="_blank"
+          rel="noopener"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--forest);
+            border: 1px solid var(--moss);
+            padding: 11px 24px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background 0.3s, color 0.3s;
+          "
+          onmouseover="this.style.background='var(--forest)';this.style.color='var(--cream)'"
+          onmouseout="this.style.background='transparent';this.style.color='var(--forest)'"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          Открыть в Яндекс Картах
+        </a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    © 2026 &nbsp;·&nbsp; Домик у реки Ипуть &nbsp;·&nbsp; Деревня Католино
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
