@@ -16,11 +16,11 @@
       --light-sand: #ede5d5;
       --text: #2a2218;
     }
-
+ 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
+ 
     html { scroll-behavior: smooth; }
-
+ 
     body {
       background-color: var(--cream);
       color: var(--text);
@@ -42,7 +42,7 @@
         radial-gradient(ellipse at 80% 20%, rgba(74,103,65,0.15) 0%, transparent 55%),
         var(--cream);
     }
-
+ 
     .hero::before {
       content: '';
       position: absolute;
@@ -51,9 +51,9 @@
       pointer-events: none;
       z-index: 0;
     }
-
+ 
     .hero-content { position: relative; z-index: 1; max-width: 700px; }
-
+ 
     .hero-badge {
       display: inline-block;
       font-size: 11px;
@@ -66,7 +66,7 @@
       opacity: 0;
       animation: fadeUp 0.8s ease forwards 0.2s;
     }
-
+ 
     .hero h1 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(2.8rem, 7vw, 5.2rem);
@@ -77,12 +77,12 @@
       opacity: 0;
       animation: fadeUp 0.9s ease forwards 0.4s;
     }
-
+ 
     .hero h1 em {
       font-style: italic;
       color: var(--river);
     }
-
+ 
     .hero-sub {
       font-size: 1rem;
       color: var(--bark);
@@ -92,7 +92,7 @@
       opacity: 0;
       animation: fadeUp 0.9s ease forwards 0.6s;
     }
-
+ 
     .scroll-hint {
       display: flex;
       flex-direction: column;
@@ -106,7 +106,7 @@
       letter-spacing: 2px;
       text-transform: uppercase;
     }
-
+ 
     .scroll-hint span {
       display: block;
       width: 1px;
@@ -126,7 +126,7 @@
     .gallery-section {
       padding: 40px 4% 60px;
     }
-
+ 
     .section-label {
       font-size: 10px;
       letter-spacing: 4px;
@@ -135,7 +135,7 @@
       text-align: center;
       margin-bottom: 36px;
     }
-
+ 
     .gallery-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -144,23 +144,23 @@
       max-width: 1100px;
       margin: 0 auto;
     }
-
+ 
     .gallery-item {
       overflow: hidden;
       border-radius: 4px;
       position: relative;
       background: var(--light-sand);
     }
-
+ 
     .gallery-item:first-child {
       grid-column: 1 / -1;
       aspect-ratio: 16/9;
     }
-
+ 
     .gallery-item:not(:first-child) {
       aspect-ratio: 4/3;
     }
-
+ 
     .gallery-item img,
     .gallery-item video {
       width: 100%;
@@ -169,12 +169,12 @@
       display: block;
       transition: transform 0.6s ease;
     }
-
+ 
     .gallery-item:hover img,
     .gallery-item:hover video {
       transform: scale(1.04);
     }
-
+ 
     .gallery-item .overlay {
       position: absolute;
       inset: 0;
@@ -182,13 +182,13 @@
       opacity: 0;
       transition: opacity 0.4s ease;
     }
-
+ 
     .gallery-item:hover .overlay { opacity: 1; }
     .video-item {
       grid-column: 1 / -1;
       aspect-ratio: 16/9;
     }
-
+ 
     .video-item video {
       width: 100%;
       height: 100%;
@@ -203,7 +203,7 @@
       gap: 60px;
       align-items: start;
     }
-
+ 
     .info-left h2 {
       font-family: 'Cormorant Garamond', serif;
       font-size: clamp(2rem, 4vw, 3rem);
@@ -212,16 +212,16 @@
       line-height: 1.2;
       margin-bottom: 24px;
     }
-
+ 
     .info-left h2 em { font-style: italic; color: var(--river); }
-
+ 
     .features {
       list-style: none;
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
-
+ 
     .features li {
       display: flex;
       align-items: flex-start;
@@ -230,7 +230,7 @@
       line-height: 1.5;
       color: var(--text);
     }
-
+ 
     .features li::before {
       content: '✦';
       color: var(--moss);
@@ -247,14 +247,14 @@
       flex-direction: column;
       gap: 20px;
     }
-
+ 
     .contact-card h3 {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.5rem;
       font-weight: 300;
       letter-spacing: 0.5px;
     }
-
+ 
     .contact-line {
       display: flex;
       align-items: center;
@@ -263,9 +263,9 @@
       color: var(--sand);
       letter-spacing: 0.3px;
     }
-
+ 
     .contact-line svg { flex-shrink: 0; opacity: 0.8; }
-
+ 
     .phone-link {
       display: block;
       font-family: 'Cormorant Garamond', serif;
@@ -279,9 +279,9 @@
       margin-bottom: 4px;
       transition: color 0.3s;
     }
-
+ 
     .phone-link:hover { color: var(--sand); }
-
+ 
     .insta-link {
       display: flex;
       align-items: center;
@@ -295,12 +295,12 @@
       border-radius: 4px;
       transition: background 0.3s, border-color 0.3s;
     }
-
+ 
     .insta-link:hover {
       background: rgba(245,240,232,0.08);
       border-color: rgba(245,240,232,0.5);
     }
-
+ 
     .insta-icon {
       width: 22px;
       height: 22px;
@@ -311,7 +311,7 @@
       justify-content: center;
       flex-shrink: 0;
     }
-
+ 
     .insta-icon svg { width: 14px; height: 14px; fill: white; }
     footer {
       text-align: center;
@@ -327,18 +327,18 @@
       from { opacity: 0; transform: translateY(24px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
+ 
     @keyframes scrollLine {
       0%, 100% { transform: scaleY(1); opacity: 1; }
       50%       { transform: scaleY(0.4); opacity: 0.3; }
     }
-
+ 
     .reveal {
       opacity: 0;
       transform: translateY(30px);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
-
+ 
     .reveal.visible {
       opacity: 1;
       transform: translateY(0);
@@ -349,20 +349,20 @@
       grid-template-rows: auto auto;
       gap: 14px;
     }
-
+ 
     .price-main {
       grid-column: 1 / 3;
       background: var(--forest) !important;
       color: var(--cream) !important;
     }
-
+ 
     .price-main .price-name,
     .price-main .price-amount { color: var(--cream) !important; }
     .price-main .price-desc  { color: var(--sand) !important; }
     .price-main .price-unit  { color: var(--sand) !important; border-color: rgba(245,240,232,0.2) !important; }
     .price-main .price-icon  { background: rgba(255,255,255,0.08) !important; }
     .price-main .price-amount span { color: var(--sand) !important; }
-
+ 
     .price-card {
       background: #fff;
       border: 1px solid var(--light-sand);
@@ -375,7 +375,7 @@
       position: relative;
       overflow: hidden;
     }
-
+ 
     .price-card::after {
       content: '';
       position: absolute;
@@ -386,10 +386,10 @@
       transform-origin: left;
       transition: transform 0.4s ease;
     }
-
+ 
     .price-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(44,74,46,0.12); }
     .price-card:hover::after { transform: scaleX(1); }
-
+ 
     .price-icon {
       font-size: 22px;
       width: 44px;
@@ -401,7 +401,7 @@
       justify-content: center;
       margin-bottom: 6px;
     }
-
+ 
     .price-name {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.2rem;
@@ -409,14 +409,14 @@
       color: var(--forest);
       line-height: 1.2;
     }
-
+ 
     .price-desc {
       font-size: 0.8rem;
       color: var(--bark);
       line-height: 1.5;
       flex: 1;
     }
-
+ 
     .price-amount {
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.1rem;
@@ -425,13 +425,13 @@
       line-height: 1;
       margin-top: 8px;
     }
-
+ 
     .price-amount span {
       font-size: 1.3rem;
       font-weight: 300;
       color: var(--moss);
     }
-
+ 
     .price-unit {
       font-size: 0.72rem;
       letter-spacing: 1.5px;
@@ -448,22 +448,22 @@
         grid-column: 1 / -1;
       }
     }
-
+ 
     @media (max-width: 680px) {
       .gallery-grid {
         grid-template-columns: 1fr;
       }
-
+ 
       .gallery-item:first-child,
       .video-item {
         grid-column: 1;
       }
-
+ 
       .info-section {
         grid-template-columns: 1fr;
         gap: 36px;
       }
-
+ 
       .price-grid {
         grid-template-columns: 1fr;
       }
@@ -488,7 +488,7 @@
       </div>
     </div>
   </section>
-
+ 
   <div class="divider">
     <div class="divider-line"></div>
     <div class="divider-leaf">🌿</div>
@@ -496,7 +496,7 @@
   </div>
   <section class="gallery-section" id="gallery">
     <p class="section-label reveal">Фотографии</p>
-
+ 
     <div class="gallery-grid">
       <div class="gallery-item reveal">
         <img src="1p.jpg" alt="Домик у реки Ипуть" loading="lazy" />
@@ -524,7 +524,7 @@
       </div>
     </div>
   </section>
-
+ 
   <div class="divider">
     <div class="divider-line"></div>
     <div class="divider-leaf">🌿</div>
@@ -541,7 +541,7 @@
         <li>Деревня Католино, Мглинский район</li>
       </ul>
     </div>
-
+ 
     <div class="contact-card reveal">
       <h3>Свяжитесь с нами</h3>
       <div class="contact-line">
@@ -549,7 +549,7 @@
         По всем вопросам звонить
       </div>
       <a href="tel:+79610000886" class="phone-link">+7 961 000-08-86</a>
-
+ 
       <a href="https://www.instagram.com/otdyh_katolino_mglin?igsh=aGU3dmxhaXlidzJq&utm_source=qr"
          target="_blank" rel="noopener" class="insta-link">
         <div class="insta-icon">
@@ -566,11 +566,11 @@
     <div class="divider-leaf">🌿</div>
     <div class="divider-line"></div>
   </div>
-
+ 
   <section style="padding: 40px 4% 60px;">
     <p class="section-label reveal" style="margin-bottom: 36px;">Стоимость аренды</p>
     <div class="price-grid reveal" style="max-width:1100px; margin: 0 auto;">
-
+ 
       <div class="price-card price-main">
         <div class="price-icon">🏡</div>
         <div class="price-name">Домик</div>
@@ -578,7 +578,7 @@
         <div class="price-amount">7 000 <span>₽</span></div>
         <div class="price-unit">сутки · 24 часа</div>
       </div>
-
+ 
       <div class="price-card">
         <div class="price-icon">🔥</div>
         <div class="price-name">Баня</div>
@@ -586,7 +586,7 @@
         <div class="price-amount">5 000 <span>₽</span></div>
         <div class="price-unit">сутки · 24 часа</div>
       </div>
-
+ 
       <div class="price-card">
         <div class="price-icon">🛁</div>
         <div class="price-name">Ванна на открытом воздухе</div>
@@ -594,7 +594,7 @@
         <div class="price-amount">5 000 <span>₽</span></div>
         <div class="price-unit">сутки · 24 часа</div>
       </div>
-
+ 
       <div class="price-card">
         <div class="price-icon">🪟</div>
         <div class="price-name">Беседка застеклённая</div>
@@ -602,7 +602,7 @@
         <div class="price-amount">5 000 <span>₽</span></div>
         <div class="price-unit">сутки · 24 часа</div>
       </div>
-
+ 
       <div class="price-card">
         <div class="price-icon">🌿</div>
         <div class="price-name">Беседка на открытом воздухе</div>
@@ -610,7 +610,7 @@
         <div class="price-amount">3 000 <span>₽</span></div>
         <div class="price-unit">сутки · 24 часа</div>
       </div>
-
+ 
     </div>
     <p class="reveal" style="text-align:center; margin-top:32px; color:var(--bark); font-size:0.85rem; letter-spacing:0.5px;">
       Бронирование и вопросы: <a href="tel:+79610000886" style="color:var(--forest); font-weight:500; text-decoration:none;">+7 961 000-08-86</a>
@@ -621,7 +621,7 @@
     <div class="divider-leaf">🌿</div>
     <div class="divider-line"></div>
   </div>
-
+ 
   <section style="padding: 40px 4% 60px;">
     <p class="section-label reveal" style="margin-bottom: 28px;">Как нас найти</p>
     <div class="reveal" style="max-width:1100px; margin: 0 auto;">
@@ -648,7 +648,7 @@
       </div>
       <div style="border-radius: 0 0 8px 8px; overflow: hidden; box-shadow: 0 8px 32px rgba(44,74,46,0.15);">
         <iframe
-          src="https://yandex.ru/map-widget/v1/?text=Брянская+область%2C+Мглинский+район%2C+деревня+Католино%2C+улица+Ипутьская%2C+7В&z=16&l=sat%2Cskl"
+          src="https://yandex.ru/map-widget/v1/?ll=32.815561%2C53.268700&z=16&l=sat%2Cskl"
           width="100%"
           height="420"
           frameborder="0"
@@ -664,7 +664,7 @@
         margin-top: 20px;
       ">
         <a
-          href="https://yandex.ru/maps/?text=Брянская+область%2C+Мглинский+район%2C+деревня+Католино%2C+улица+Ипутьская%2C+7В"
+          href="https://yandex.ru/maps/?ll=32.815561,53.268700&z=16"
           target="_blank"
           rel="noopener"
           style="
@@ -697,7 +697,7 @@
   <footer>
     © 2026 &nbsp;·&nbsp; Домик у реки Ипуть &nbsp;·&nbsp; Деревня Католино
   </footer>
-
+ 
   <script>
     // Scroll reveal
     const observer = new IntersectionObserver((entries) => {
@@ -708,8 +708,9 @@
         }
       });
     }, { threshold: 0.12 });
-
+ 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
+ 
